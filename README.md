@@ -1,80 +1,77 @@
 # OMEGA-X Quantitative Research Archive
 
-> **中国商品期货 37 品种 · 12 年全周期（2015–2026）量化系统自迭代研究、防过拟合验证框架与非 CTA 范式证伪档案**  
-> **发布形态**：半透明研究仓库（公开完整迭代方法论、7 大范式证伪账本、脱敏黑盒审计数据集与通用风控组件；核心实盘配方与私有行情数据不公开）
+中国商品期货 37 活跃品种（2015–2026）系统迭代记录、数据与换月清洗逻辑、非 CTA 范式证伪账本及回测审计数据。
 
 ---
 
-## 一、这个仓库提供什么价值？
+## 仓库内容
 
-大多数公开量化仓库只展示“一条拉满过拟合的漂亮净值曲线”。本仓库反其道而行之，完整公开一次从零出发、历时多轮证伪与自我迭代的工业级研究全貌：
-
-1. **期货数据异常诊断与严格因果主力换月清洗**（[docs/DATA_ANOMALY_AND_ROLL_HYGIENE.md](docs/DATA_ANOMALY_AND_ROLL_HYGIENE.md) · [`framework/causal_roll_stitcher.py`](framework/causal_roll_stitcher.py)）：实测捕获并解决 5 类致命数据坑（加法复权负价格、换月反复横跳与跳空幻觉、日夜盘混批时间穿越、外盘时区前视、交易所字段漂移），附可直接复用的严格因果换月与年化展期率清洗模块。
-2. **国内商品 Carry 策略失效归因实证拆解**（[docs/CARRY_FAILURE_ATTRIBUTION.md](docs/CARRY_FAILURE_ATTRIBUTION.md)）：用真实挂牌近远月展期率拆解 5 大经典失效陷阱（现货基差因果倒挂、Basis Momentum 国内失效、Carry 硬止损崩盘、低波高滑点失血、熊市单边 Beta），给出工程破局方案。
-3. **7 大非 CTA/Carry 范式实证证伪档案**（[docs/FALSIFIED_PARADIGMS_ARCHIVE.md](docs/FALSIFIED_PARADIGMS_ARCHIVE.md)）：用真实 `NextOpen`（次日开盘）+ 多档滑点 + SimNow 保证金，实证测穿国内商品日线上的 PCA 残差反转、4F 统计套利、现货基差收敛、12 对实体产业链价差套利、同月季节性、郑商所 302 万行真实期权链 Barbell 与外盘跨市场传导——直指纯日线信息平面的物理边界。
-4. **OMEGA-X 五代自迭代演进方法论**（[docs/ITERATION_PLAYBOOK.md](docs/ITERATION_PLAYBOOK.md)）：完整拆解从 `Gen-1`（4t 仅 10.3%）到定型旗舰 **`OMEGA-X V5-G4`**（20–26 4t 达 **+39.1%**、MDD **-24.3%**、Sharpe **1.385**）的每一次手术、Bug 排查与模块淘汰。
-5. **黑盒级可复核全量审计数据集与通用风控组件**（[`results/`](results/) · [`framework/risk_modules.py`](framework/risk_modules.py)）：提供全部消融、0t/1t/2t/4t/地狱压力、5 档杠杆凯利拐点、三维参数高原、10 年严格滚动 Walk-Forward JSON，以及 `Hysteresis / CostVeto / SignedCorr / StopRiskCap / BlockBootstrap` 开源组件。
+- [docs/DATA_ANOMALY_AND_ROLL_HYGIENE.md](docs/DATA_ANOMALY_AND_ROLL_HYGIENE.md) & [`framework/causal_roll_stitcher.py`](framework/causal_roll_stitcher.py)：期货连续合约构建中的 5 类数据异常（加法复权负价、换月往返跳变与跳空错算、日夜盘混批、外盘时区对齐、交易所字段变更）及因果换月与年化展期率实现。
+- [docs/CARRY_FAILURE_ATTRIBUTION.md](docs/CARRY_FAILURE_ATTRIBUTION.md)：基于真实挂牌近远月展期率的国内商品 Carry 失效归因（现货基差因果倒挂、Basis Momentum 失效、硬止损剪尾、低波高滑点损耗、单边熊市 Beta）。
+- [docs/FALSIFIED_PARADIGMS_ARCHIVE.md](docs/FALSIFIED_PARADIGMS_ARCHIVE.md)：国内商品日线上的 7 类非 CTA/Carry 范式实测证伪（PCA 残差回归、4F 统计套利、现货基差收敛、12 对产业链价差、同月季节性、郑商所 302 万行期权链 Barbell、外盘跨市场传导），统一按 `NextOpen` + 多档滑点 + SimNow 保证金约束测算。
+- [docs/ITERATION_PLAYBOOK.md](docs/ITERATION_PLAYBOOK.md)：`Gen-1`（20–26 4t `+10.3%`）至 `OMEGA-X V5-G4`（20–26 4t `+39.1%`，MDD `-24.3%`，Sharpe `1.385`）的五代演进、消融与模块取舍记录。
+- [`results/`](results/) & [`framework/risk_modules.py`](framework/risk_modules.py)：全量消融、0t/1t/2t/4t/联合压力、5 档杠杆扫描、三维参数高原、10 年滚动 Walk-Forward 审计 JSON，以及 `Hysteresis`、`CostVeto`、`SignedCorr`、`StopRiskCap`、`BlockBootstrap` 独立模块。
 
 ---
 
-## 二、OMEGA-X V5-G4 核心架构概览（黑盒摘要）
+## OMEGA-X V5-G4 架构摘要
 
-- **资产宇宙**：中国商品期货 37 主流活跃品种（覆盖贵金属、有色、黑色、能化、农产品、新能源），严格次日开盘（`NextOpen`）整手执行，完整计入隔夜/日内分段盈亏、换月双边成本、一字涨跌停拦截、昨日成交量 2% 参与率上限与 SimNow 真实保证金 65% 硬顶。
-- **四维正交 Alpha 引擎**：多尺度 ATR 追踪止损趋势状态机（20%）+ 真实近远月期限结构 Carry（40%）+ 低换手波动率调整截面相对强弱 XSMOM（30%）+ 16 对 1-to-1 外盘领先传导（10%，严格 `Global_date < China_date`）。
-- **状态与外生风控层**：全市场效率比（`MKT_ER`）动态状态倾斜 + 多腿共振增强/冲突降权 + 施密特迟滞滤波 + **OpenBB CBOE VIX 外生宏观风险预算阀**（严格次日生效）+ **`CostVeto (0.30) + SignedCorr (0.70) + StopRiskCap (2.5%)`** 三大风控模块。
-- **严格防作弊校验**：双时间截断点（`2023-06-30`、`2025-06-30`）硬截断重跑整套系统，截断前后每日净值最大绝对误差 **`3.73e-09` / `0.00e+00`（PASS）**。
+- 标的与撮合口径：中国商品期货 37 个活跃品种（贵金属、有色、黑色、能化、农产品、新能源），次日开盘（`NextOpen`）整手撮合，拆分计算隔夜与日内盈亏，计入换月双边冲击成本、一字涨跌停拦截、昨日成交量 2% 参与率上限及 SimNow 真实保证金 65% 占用上限。
+- 信号与权重：多尺度 ATR 追踪止损趋势状态机（20%）、近远月期限结构 Carry（40%）、低换手波动率调整截面动量 XSMOM（30%）、16 对 1-to-1 外盘领先传导（10%，严格满足 `Global_date < China_date`）。
+- 状态与风控层：全市场效率比（`MKT_ER`）状态倾斜、多腿共振/冲突调权、施密特迟滞滤波；风险预算层接入 OpenBB CBOE VIX 外生约束（次日生效），叠加 `CostVeto (0.30)`、`SignedCorr (0.70)` 与 `StopRiskCap (2.5%)`。
+- 因果截断校验：在 `2023-06-30` 与 `2025-06-30` 两个截断点重跑全链路，截断前后逐日净值最大绝对偏差分别为 `3.73e-09` 与 `0.00e+00`。
 
 ---
 
-## 三、全周期 × 多档滑点压测总表（100 万起跑，SimNow 65% 保证金硬顶）
+## 回测与压测汇总
 
-### 1. OMEGA-X V5-G4（常态平均杠杆 `3.3x`，平均保证金 `53.8%`）
+### V5-G4 全周期 × 多档滑点（初始资金 100 万，SimNow 65% 保证金上限，常态均杠杆 `3.3x`，均保证金 `53.8%`）
 
 | 周期与滑点口径 | 净 CAGR | 最大回撤 MDD | Sharpe | 平均杠杆 | 平均/峰值保证金 |
 |---|---:|---:|---:|---:|---:|
-| **2020–2026 无滑点 (`0t`)** | `+52.63%` | `-24.64%` | `1.734` | `3.30x` | `53.8% / 68.4%` |
-| **2020–2026 常规 (`1t`)** | `+50.16%` | `-24.10%` | `1.668` | `3.30x` | `53.8% / 68.1%` |
-| **2020–2026 保守 (`2t`)** | `+48.47%` | `-23.88%` | `1.621` | `3.30x` | `53.8% / 66.5%` |
-| **2020–2026 严苛 (`4t`)** | `+39.13%` | `-24.31%` | `1.385` | `3.30x` | `53.8% / 67.0%` |
-| **2020–2026 联合地狱压力\*** | `+26.22%` | `-24.81%` | `1.168` | `2.67x` | `56.5% / 67.0%` |
-| **2015–2026 全 12 年 (`0t`)** | `+33.31%` | `-29.76%` | `1.288` | `3.26x` | `52.2% / 68.1%` |
-| **2015–2026 全 12 年 (`1t`)** | `+30.10%` | `-31.86%` | `1.185` | `3.25x` | `51.9% / 68.8%` |
-| **2015–2026 全 12 年 (`4t`)** | `+18.95%` | `-41.60%` | `0.851` | `3.00x` | `48.0% / 66.6%` |
+| 2020–2026 (`0t`) | `+52.63%` | `-24.64%` | `1.734` | `3.30x` | `53.8% / 68.4%` |
+| 2020–2026 (`1t`) | `+50.16%` | `-24.10%` | `1.668` | `3.30x` | `53.8% / 68.1%` |
+| 2020–2026 (`2t`) | `+48.47%` | `-23.88%` | `1.621` | `3.30x` | `53.8% / 66.5%` |
+| 2020–2026 (`4t`) | `+39.13%` | `-24.31%` | `1.385` | `3.30x` | `53.8% / 67.0%` |
+| 2020–2026 联合压力\* | `+26.22%` | `-24.81%` | `1.168` | `2.67x` | `56.5% / 67.0%` |
+| 2015–2026 (`0t`) | `+33.31%` | `-29.76%` | `1.288` | `3.26x` | `52.2% / 68.1%` |
+| 2015–2026 (`1t`) | `+30.10%` | `-31.86%` | `1.185` | `3.25x` | `51.9% / 68.8%` |
+| 2015–2026 (`4t`) | `+18.95%` | `-41.60%` | `0.851` | `3.00x` | `48.0% / 66.6%` |
 
-*\*联合地狱压力 = 4 跳滑点 + 2 倍手续费 + 1.30 倍保证金 + 1% 昨日成交量参与率上限。*
+*\*联合压力口径：4 跳滑点 + 2 倍手续费 + 1.30 倍保证金 + 1% 昨日成交量参与率上限。*
 
-### 2. 防过拟合双铁闸验收（`results/g4_kama_plateau_walkforward_audit.json`）
+### 参数平稳性与样本外 Walk-Forward（`results/g4_kama_plateau_walkforward_audit.json`）
 
-- **三维参数高原检查（Plateau Over Needle，2020–2026 `2t`）**：在 `Buffer ∈ [0.25, 0.45]`、`CostVeto ∈ [0.25, 0.35]`、`SignedCorr ∈ [0.50, 0.90]`、`TargetVol ∈ [36%, 45%]` 全部扰动邻域内，2t 年化稳居 **`+41.3% ~ +48.5%`**、Sharpe 稳居 **`1.505 ~ 1.621`**，彻底排除针刺过拟合。
-- **10 年严格滚动样本外 Walk-Forward 拼接（2017–2026，每年仅用过去 2 年选参、次年完全样本外空仓盲跑，`2t` 滑点）**：
-  - `2017–2026` 十年纯样本外拼接：**CAGR `+23.17%` · MDD `-32.57%` · Sharpe `1.064`**；
-  - `2020–2026` 七年纯样本外拼接：**CAGR `+37.19%` · MDD `-23.16%` · Sharpe `1.511`**（7 年 100% 正收益）。
+- 参数高原（2020–2026，`2t`）：在 `Buffer ∈ [0.25, 0.45]`、`CostVeto ∈ [0.25, 0.35]`、`SignedCorr ∈ [0.50, 0.90]`、`TargetVol ∈ [36%, 45%]` 网格扰动下，2t CAGR 落于 `+41.3% ~ +48.5%`，Sharpe 落于 `1.505 ~ 1.621`，无孤立极值点。
+- 滚动 Walk-Forward（2017–2026，`2t`，每年仅基于前 2 年数据定参，次年空仓起步盲跑）：
+  - `2017–2026` 十年样本外拼接：CAGR `+23.17%`，MDD `-32.57%`，Sharpe `1.064`。
+  - `2020–2026` 七年样本外拼接：CAGR `+37.19%`，MDD `-23.16%`，Sharpe `1.511`（7/7 年度正收益）。
 
 ---
 
-## 四、仓库目录结构
+## 目录结构
 
 ```text
 omega-x-quant-research/
-├── README.md                                        # 项目总览与核心实证成绩单
-├── LICENSE                                          # MIT 开源协议
+├── README.md                                        # 总览与汇总指标
+├── LICENSE                                          # MIT
 ├── docs/
-│   ├── DATA_ANOMALY_AND_ROLL_HYGIENE.md             # 5类致命数据异常诊断与因果换月清洗指南
-│   ├── CARRY_FAILURE_ATTRIBUTION.md                 # 国内商品 Carry 策略 5 大失效陷阱实证拆解
-│   ├── ITERATION_PLAYBOOK.md                        # 五代自迭代演进方法论与凯利拐点分析
-│   └── FALSIFIED_PARADIGMS_ARCHIVE.md               # 7大非CTA/Carry范式实证证伪档案
+│   ├── DATA_ANOMALY_AND_ROLL_HYGIENE.md             # 期货数据异常诊断与因果换月清洗
+│   ├── CARRY_FAILURE_ATTRIBUTION.md                 # 国内商品 Carry 失效归因
+│   ├── ITERATION_PLAYBOOK.md                        # 五代迭代记录与杠杆拐点分析
+│   └── FALSIFIED_PARADIGMS_ARCHIVE.md               # 7 类非 CTA/Carry 范式证伪账本
 ├── framework/
-│   ├── causal_roll_stitcher.py                      # 严格因果主力换月与年化展期率计算模块
-│   └── risk_modules.py                              # 通用机构级风控与区块重抽样开源组件
+│   ├── causal_roll_stitcher.py                      # 因果主力换月与年化展期率模块
+│   └── risk_modules.py                              # 风控过滤与区块重抽样组件
 └── results/
-    ├── v5_module_ablation_and_full_audit.json       # V5 模块消融与 12年/7年全档位审计
-    ├── v5_leverage_kelly_sweep.json                 # 65%保证金红线下 5 档杠杆扫描
-    ├── g4_kama_plateau_walkforward_audit.json       # KAMA消融 + 参数高原 + 10年Walk-Forward
-    └── non_cta_industrial_spreads_audit.json        # 12对实体产业链价差套利证伪数据
+    ├── v5_module_ablation_and_full_audit.json       # V5 模块消融与 12 年/7 年全档位审计
+    ├── v5_leverage_kelly_sweep.json                 # 65% 保证金约束下 5 档杠杆扫描
+    ├── g4_kama_plateau_walkforward_audit.json       # KAMA 消融、参数高原与 10 年 Walk-Forward
+    └── non_cta_industrial_spreads_audit.json        # 12 对产业链价差套利证伪数据
 ```
 
 ---
 
-## 免责声明
+## 说明
 
-本仓库所有数据、代码与文档仅用于量化方法论研究与工程架构交流，**不构成任何投资建议**。历史回测不代表未来实盘收益，期货与衍生品交易具有高杠杆与极端流动性风险，请务必做好独立风控验证。
+本仓库仅作量化研究记录与工程方法参考，不构成投资建议。历史回测不代表实盘表现。
