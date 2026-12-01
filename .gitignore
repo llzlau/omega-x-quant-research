@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+*.pkl
+*.parquet
+*.h5
+.venv/
+.env
+*.local.json
+ctp_config*.json
+data/
+raw/
+.DS_Store

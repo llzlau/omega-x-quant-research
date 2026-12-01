@@ -1,0 +1,385 @@
+{
+  "kama_ablation": {
+    "G4_Base": {
+      "20-26_1t": {
+        "cagr_pct": 50.16354561482244,
+        "mdd_pct": -24.101070978227945,
+        "sharpe": 1.667522780776559,
+        "calmar": 2.081382427367581,
+        "ann_vol_pct": 26.502469075690737,
+        "final_eq": 14628023.955650005,
+        "total_trades": 8066,
+        "veto_count": 1219,
+        "total_comm": 236551.0443500003,
+        "total_slip": 906910.0,
+        "total_roll_cost": 460885.0468999999,
+        "total_cost": 1143461.0443500003,
+        "long_pnl": 8635704.711499995,
+        "short_pnl": 5038572.099800015,
+        "peak_margin_pct": 68.08731202182648,
+        "avg_margin_pct": 53.757643874435516,
+        "avg_gross_lev": 3.2973887619048052
+      },
+      "20-26_4t": {
+        "cagr_pct": 39.13169814023867,
+        "mdd_pct": -24.31053728727499,
+        "sharpe": 1.3848433328541285,
+        "calmar": 1.609659946130504,
+        "ann_vol_pct": 26.36874378592968,
+        "final_eq": 8840937.824950002,
+        "total_trades": 8070,
+        "veto_count": 1248,
+        "total_comm": 172642.1750499998,
+        "total_slip": 2645740.0,
+        "total_roll_cost": 1090821.9570000009,
+        "total_cost": 2818382.1750499997,
+        "long_pnl": 6167090.28854999,
+        "short_pnl": 1991544.2191500117,
+        "peak_margin_pct": 66.96405187020116,
+        "avg_margin_pct": 53.75636940738627,
+        "avg_gross_lev": 3.296782459005988
+      },
+      "15-26_1t": {
+        "cagr_pct": 30.09578671390414,
+        "mdd_pct": -31.861149047969008,
+        "sharpe": 1.185004578803173,
+        "calmar": 0.9445920066659554,
+        "ann_vol_pct": 24.803853052441525,
+        "final_eq": 20245053.595849995,
+        "total_trades": 10356,
+        "veto_count": 2432,
+        "total_comm": 352356.4041500006,
+        "total_slip": 1397415.0,
+        "total_roll_cost": 728129.6624000001,
+        "total_cost": 1749771.4041500005,
+        "long_pnl": 12805505.717549993,
+        "short_pnl": 6585608.6241500005,
+        "peak_margin_pct": 68.75525880180602,
+        "avg_margin_pct": 51.930715452819065,
+        "avg_gross_lev": 3.245762934464268
+      },
+      "15-19_1t": {
+        "cagr_pct": 10.006883384298915,
+        "mdd_pct": -26.86660167528039,
+        "sharpe": 0.5331420972175605,
+        "calmar": 0.3724655431023909,
+        "ann_vol_pct": 22.71102202278623,
+        "final_eq": 1585608.6046499996,
+        "total_trades": 2518,
+        "veto_count": 1234,
+        "total_comm": 37191.39534999994,
+        "total_slip": 181705.0,
+        "total_roll_cost": 85115.55889999999,
+        "total_cost": 218896.39534999995,
+        "long_pnl": 734340.1014000034,
+        "short_pnl": -109279.68250000055,
+        "peak_margin_pct": 66.82893857796327,
+        "avg_margin_pct": 50.55123540625175,
+        "avg_gross_lev": 3.241917373739748
+      }
+    },
+    "G4_KAMA_Filter": {
+      "20-26_1t": {
+        "cagr_pct": 45.862162163639006,
+        "mdd_pct": -26.670546088121828,
+        "sharpe": 1.6005180216531087,
+        "calmar": 1.7195809194197373,
+        "ann_vol_pct": 25.657042396512438,
+        "final_eq": 12075117.25850001,
+        "total_trades": 7769,
+        "veto_count": 1277,
+        "total_comm": 184472.74150000035,
+        "total_slip": 699000.0,
+        "total_roll_cost": 376736.5039000002,
+        "total_cost": 883472.7415000004,
+        "long_pnl": 5890872.250500008,
+        "short_pnl": 5278903.185100007,
+        "peak_margin_pct": 67.70470429076337,
+        "avg_margin_pct": 54.28992741377999,
+        "avg_gross_lev": 3.316082458564112
+      },
+      "20-26_4t": {
+        "cagr_pct": 33.66532618898439,
+        "mdd_pct": -31.71775144576624,
+        "sharpe": 1.2782625084348083,
+        "calmar": 1.0614033042836686,
+        "ann_vol_pct": 25.19372706810339,
+        "final_eq": 6786155.671450014,
+        "total_trades": 7147,
+        "veto_count": 1225,
+        "total_comm": 127704.32854999985,
+        "total_slip": 1924500.0,
+        "total_roll_cost": 832837.6064999998,
+        "total_cost": 2052204.3285499997,
+        "long_pnl": 3680402.553000006,
+        "short_pnl": 2381985.5369000086,
+        "peak_margin_pct": 68.04219585566516,
+        "avg_margin_pct": 52.209082699025174,
+        "avg_gross_lev": 3.1894710291683586
+      },
+      "15-26_1t": {
+        "cagr_pct": 28.922228869965295,
+        "mdd_pct": -33.33783141883791,
+        "sharpe": 1.188531905310403,
+        "calmar": 0.8675497967040073,
+        "ann_vol_pct": 23.756901883395443,
+        "final_eq": 18252695.595200017,
+        "total_trades": 9634,
+        "veto_count": 2538,
+        "total_comm": 283134.4048000003,
+        "total_slip": 1115225.0,
+        "total_roll_cost": 628764.3619,
+        "total_cost": 1398359.4048000004,
+        "long_pnl": 9754714.541750014,
+        "short_pnl": 7676258.9044999955,
+        "peak_margin_pct": 67.851600832043,
+        "avg_margin_pct": 52.08537153159612,
+        "avg_gross_lev": 3.238616799248371
+      },
+      "15-19_1t": {
+        "cagr_pct": 8.842120990095005,
+        "mdd_pct": -28.478946506450765,
+        "sharpe": 0.49898154921154564,
+        "calmar": 0.31047921622003033,
+        "ann_vol_pct": 21.699883432863125,
+        "final_eq": 1506094.242849997,
+        "total_trades": 2396,
+        "veto_count": 1323,
+        "total_comm": 32245.757149999976,
+        "total_slip": 156515.0,
+        "total_roll_cost": 77439.94089999997,
+        "total_cost": 188760.75714999996,
+        "long_pnl": 613623.5470500016,
+        "short_pnl": -68324.62674999973,
+        "peak_margin_pct": 65.5265874988394,
+        "avg_margin_pct": 50.81590626372442,
+        "avg_gross_lev": 3.240000421785239
+      }
+    },
+    "G4_KAMA_Full": {
+      "20-26_1t": {
+        "cagr_pct": 46.82160731110625,
+        "mdd_pct": -28.88804109328419,
+        "sharpe": 1.6384140216191205,
+        "calmar": 1.6207955104990213,
+        "ann_vol_pct": 25.42921282506186,
+        "final_eq": 12609023.564650005,
+        "total_trades": 7378,
+        "veto_count": 1270,
+        "total_comm": 185656.43534999972,
+        "total_slip": 704130.0,
+        "total_roll_cost": 391358.5772000003,
+        "total_cost": 889786.4353499997,
+        "long_pnl": 6386243.2900500065,
+        "short_pnl": 5338566.595550018,
+        "peak_margin_pct": 67.12416644104965,
+        "avg_margin_pct": 54.00659739377822,
+        "avg_gross_lev": 3.298565470517427
+      },
+      "20-26_4t": {
+        "cagr_pct": 35.54181212511776,
+        "mdd_pct": -30.237931126271466,
+        "sharpe": 1.3385192802482753,
+        "calmar": 1.1754048905230208,
+        "ann_vol_pct": 25.079950712644838,
+        "final_eq": 7440101.808250017,
+        "total_trades": 7699,
+        "veto_count": 1286,
+        "total_comm": 135188.19175000006,
+        "total_slip": 2033080.0,
+        "total_roll_cost": 873558.4341000001,
+        "total_cost": 2168268.19175,
+        "long_pnl": 4076676.212700006,
+        "short_pnl": 2677627.732000009,
+        "peak_margin_pct": 66.44391393166148,
+        "avg_margin_pct": 53.16119655980005,
+        "avg_gross_lev": 3.2489136136317445
+      },
+      "15-26_1t": {
+        "cagr_pct": 29.04598650260275,
+        "mdd_pct": -29.677498155302363,
+        "sharpe": 1.1909557322895457,
+        "calmar": 0.9787208595079372,
+        "ann_vol_pct": 23.79881761497325,
+        "final_eq": 18454016.87380003,
+        "total_trades": 9453,
+        "veto_count": 2642,
+        "total_comm": 277433.1261999996,
+        "total_slip": 1094790.0,
+        "total_roll_cost": 624563.6708000003,
+        "total_cost": 1372223.1261999996,
+        "long_pnl": 9650287.534949997,
+        "short_pnl": 7984489.7285500085,
+        "peak_margin_pct": 66.462239110783,
+        "avg_margin_pct": 52.218647712678944,
+        "avg_gross_lev": 3.2492771817953785
+      },
+      "15-19_1t": {
+        "cagr_pct": 10.20257502576214,
+        "mdd_pct": -25.96026576807168,
+        "sharpe": 0.5577741406337513,
+        "calmar": 0.3930073411771541,
+        "ann_vol_pct": 21.60491552977762,
+        "final_eq": 1599288.2826500023,
+        "total_trades": 2242,
+        "veto_count": 1370,
+        "total_comm": 31596.717349999955,
+        "total_slip": 153490.0,
+        "total_roll_cost": 78260.84739999997,
+        "total_cost": 185086.71734999996,
+        "long_pnl": 659245.4946000015,
+        "short_pnl": -24994.481750000137,
+        "peak_margin_pct": 66.4056255911669,
+        "avg_margin_pct": 50.94444563435042,
+        "avg_gross_lev": 3.2523276879681737
+      }
+    }
+  },
+  "plateau_20_26_2t": {
+    "Buf=0.25": {
+      "cagr_pct": 44.16,
+      "mdd_pct": -23.84,
+      "sharpe": 1.531
+    },
+    "Buf=0.35 [G4]": {
+      "cagr_pct": 48.47,
+      "mdd_pct": -23.88,
+      "sharpe": 1.621
+    },
+    "Buf=0.45": {
+      "cagr_pct": 44.49,
+      "mdd_pct": -24.93,
+      "sharpe": 1.51
+    },
+    "CostVeto=0.25": {
+      "cagr_pct": 45.85,
+      "mdd_pct": -24.68,
+      "sharpe": 1.571
+    },
+    "CostVeto=0.30 [G4]": {
+      "cagr_pct": 48.47,
+      "mdd_pct": -23.88,
+      "sharpe": 1.621
+    },
+    "CostVeto=0.35": {
+      "cagr_pct": 43.95,
+      "mdd_pct": -23.61,
+      "sharpe": 1.505
+    },
+    "SignedCorr=0.50": {
+      "cagr_pct": 45.76,
+      "mdd_pct": -24.61,
+      "sharpe": 1.524
+    },
+    "SignedCorr=0.70 [G4]": {
+      "cagr_pct": 48.47,
+      "mdd_pct": -23.88,
+      "sharpe": 1.621
+    },
+    "SignedCorr=0.90": {
+      "cagr_pct": 46.17,
+      "mdd_pct": -23.14,
+      "sharpe": 1.609
+    }
+  },
+  "walk_forward_2t": {
+    "by_year": [
+      {
+        "year": 2017,
+        "selected_tv": 0.32,
+        "train_sr": 1.244,
+        "oos_ret_pct": 2.94,
+        "oos_mdd_pct": -16.64,
+        "oos_sr": 0.24
+      },
+      {
+        "year": 2018,
+        "selected_tv": 0.32,
+        "train_sr": 0.507,
+        "oos_ret_pct": -7.28,
+        "oos_mdd_pct": -18.2,
+        "oos_sr": -0.32
+      },
+      {
+        "year": 2019,
+        "selected_tv": 0.32,
+        "train_sr": 0.029,
+        "oos_ret_pct": -5.9,
+        "oos_mdd_pct": -22.6,
+        "oos_sr": -0.27
+      },
+      {
+        "year": 2020,
+        "selected_tv": 0.32,
+        "train_sr": -0.273,
+        "oos_ret_pct": 89.64,
+        "oos_mdd_pct": -17.72,
+        "oos_sr": 3.02
+      },
+      {
+        "year": 2021,
+        "selected_tv": 0.42,
+        "train_sr": 1.47,
+        "oos_ret_pct": 40.55,
+        "oos_mdd_pct": -23.16,
+        "oos_sr": 1.37
+      },
+      {
+        "year": 2022,
+        "selected_tv": 0.32,
+        "train_sr": 2.22,
+        "oos_ret_pct": 22.47,
+        "oos_mdd_pct": -8.87,
+        "oos_sr": 1.22
+      },
+      {
+        "year": 2023,
+        "selected_tv": 0.32,
+        "train_sr": 1.434,
+        "oos_ret_pct": 6.86,
+        "oos_mdd_pct": -11.35,
+        "oos_sr": 0.45
+      },
+      {
+        "year": 2024,
+        "selected_tv": 0.32,
+        "train_sr": 0.953,
+        "oos_ret_pct": 20.66,
+        "oos_mdd_pct": -12.63,
+        "oos_sr": 1.09
+      },
+      {
+        "year": 2025,
+        "selected_tv": 0.37,
+        "train_sr": 0.62,
+        "oos_ret_pct": 33.46,
+        "oos_mdd_pct": -8.65,
+        "oos_sr": 1.62
+      },
+      {
+        "year": 2026,
+        "selected_tv": 0.42,
+        "train_sr": 1.237,
+        "oos_ret_pct": 43.44,
+        "oos_mdd_pct": -11.94,
+        "oos_sr": 1.75
+      }
+    ],
+    "stitched_17_26": {
+      "cagr_pct": 23.17372721364992,
+      "mdd_pct": -32.5728234514113,
+      "sharpe": 1.063874517840974,
+      "calmar": 0.7114436133612438,
+      "ann_vol_pct": 21.835314844795832,
+      "final_eq": 7237066.987172278
+    },
+    "stitched_20_26": {
+      "cagr_pct": 37.18920848860523,
+      "mdd_pct": -23.15768186961146,
+      "sharpe": 1.5108703983453036,
+      "calmar": 1.6059124008179146,
+      "ann_vol_pct": 22.630657358213703,
+      "final_eq": 8057544.058212482
+    }
+  }
+}
