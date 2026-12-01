@@ -9,15 +9,11 @@
 
 大多数公开量化仓库只展示“一条拉满过拟合的漂亮净值曲线”。本仓库反其道而行之，完整公开一次从零出发、历时多轮证伪与自我迭代的工业级研究全貌：
 
-1. **7 大非 CTA/Carry 范式实证证伪档案**（[docs/FALSIFIED_PARADIGMS_ARCHIVE.md](docs/FALSIFIED_PARADIGMS_ARCHIVE.md)）：用真实 `NextOpen`（次日开盘）+ 多档滑点 + SimNow 保证金，实证测穿国内商品日线上的 PCA 残差反转、4F 统计套利、现货基差收敛、12 对实体产业链价差套利、同月季节性、郑商所 302 万行真实期权链 Barbell 与外盘跨市场传导——直指纯日线信息平面的物理边界。
-2. **OMEGA-X 五代自迭代演进方法论**（[docs/ITERATION_PLAYBOOK.md](docs/ITERATION_PLAYBOOK.md)）：完整拆解从 `Gen-1`（4t 仅 10.3%）到定型旗舰 **`OMEGA-X V5-G4`**（20–26 4t 达 **+39.1%**、MDD **-24.3%**、Sharpe **1.385**）的每一次手术、Bug 排查与模块淘汰。
-3. **黑盒级可复核全量审计数据集**（[`results/`](results/)）：提供全部消融实验、0t/1t/2t/4t/联合地狱压力、5 档杠杆凯利拐点扫描、三维参数高原检查与 10 年严格滚动 Walk-Forward 样本外拼接 JSON。
-4. **即插即用的通用机构级风控开源组件**（[`framework/risk_modules.py`](framework/risk_modules.py)）：
-   - `apply_hysteresis_filter`：施密特迟滞防抖器（砍掉零轴附近反复横跳的无效滑点）；
-   - `compute_cost_veto_decision`：先验滑点/ATR 开仓门禁（绝不拦截平仓/减仓）；
-   - `compute_signed_corr_penalties`：板块内带符号同向去拥挤（只罚同向共振，绝不误伤板块内对冲）；
-   - `compute_stop_risk_cap`：单笔 ATR 硬止损权益预算封顶；
-   - `block_bootstrap_ci`：60 日区块重抽样置信区间检验。
+1. **期货数据异常诊断与严格因果主力换月清洗**（[docs/DATA_ANOMALY_AND_ROLL_HYGIENE.md](docs/DATA_ANOMALY_AND_ROLL_HYGIENE.md) · [`framework/causal_roll_stitcher.py`](framework/causal_roll_stitcher.py)）：实测捕获并解决 5 类致命数据坑（加法复权负价格、换月反复横跳与跳空幻觉、日夜盘混批时间穿越、外盘时区前视、交易所字段漂移），附可直接复用的严格因果换月与年化展期率清洗模块。
+2. **国内商品 Carry 策略失效归因实证拆解**（[docs/CARRY_FAILURE_ATTRIBUTION.md](docs/CARRY_FAILURE_ATTRIBUTION.md)）：用真实挂牌近远月展期率拆解 5 大经典失效陷阱（现货基差因果倒挂、Basis Momentum 国内失效、Carry 硬止损崩盘、低波高滑点失血、熊市单边 Beta），给出工程破局方案。
+3. **7 大非 CTA/Carry 范式实证证伪档案**（[docs/FALSIFIED_PARADIGMS_ARCHIVE.md](docs/FALSIFIED_PARADIGMS_ARCHIVE.md)）：用真实 `NextOpen`（次日开盘）+ 多档滑点 + SimNow 保证金，实证测穿国内商品日线上的 PCA 残差反转、4F 统计套利、现货基差收敛、12 对实体产业链价差套利、同月季节性、郑商所 302 万行真实期权链 Barbell 与外盘跨市场传导——直指纯日线信息平面的物理边界。
+4. **OMEGA-X 五代自迭代演进方法论**（[docs/ITERATION_PLAYBOOK.md](docs/ITERATION_PLAYBOOK.md)）：完整拆解从 `Gen-1`（4t 仅 10.3%）到定型旗舰 **`OMEGA-X V5-G4`**（20–26 4t 达 **+39.1%**、MDD **-24.3%**、Sharpe **1.385**）的每一次手术、Bug 排查与模块淘汰。
+5. **黑盒级可复核全量审计数据集与通用风控组件**（[`results/`](results/) · [`framework/risk_modules.py`](framework/risk_modules.py)）：提供全部消融、0t/1t/2t/4t/地狱压力、5 档杠杆凯利拐点、三维参数高原、10 年严格滚动 Walk-Forward JSON，以及 `Hysteresis / CostVeto / SignedCorr / StopRiskCap / BlockBootstrap` 开源组件。
 
 ---
 
@@ -63,9 +59,12 @@ omega-x-quant-research/
 ├── README.md                                        # 项目总览与核心实证成绩单
 ├── LICENSE                                          # MIT 开源协议
 ├── docs/
+│   ├── DATA_ANOMALY_AND_ROLL_HYGIENE.md             # 5类致命数据异常诊断与因果换月清洗指南
+│   ├── CARRY_FAILURE_ATTRIBUTION.md                 # 国内商品 Carry 策略 5 大失效陷阱实证拆解
 │   ├── ITERATION_PLAYBOOK.md                        # 五代自迭代演进方法论与凯利拐点分析
 │   └── FALSIFIED_PARADIGMS_ARCHIVE.md               # 7大非CTA/Carry范式实证证伪档案
 ├── framework/
+│   ├── causal_roll_stitcher.py                      # 严格因果主力换月与年化展期率计算模块
 │   └── risk_modules.py                              # 通用机构级风控与区块重抽样开源组件
 └── results/
     ├── v5_module_ablation_and_full_audit.json       # V5 模块消融与 12年/7年全档位审计
