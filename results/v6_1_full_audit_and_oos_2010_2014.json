@@ -1,0 +1,1008 @@
+{
+  "profile": "V61_60_15_buf94",
+  "universe": {
+    "commodities_total": 37,
+    "commodities_night": 33,
+    "commodities_day_only": [
+      "JD",
+      "LC",
+      "LH",
+      "SI"
+    ],
+    "rates_cffex": [
+      "TS",
+      "TF",
+      "T",
+      "TL"
+    ]
+  },
+  "risk_budget_architecture": {
+    "total_margin_hard_cap_pct": 65.0,
+    "commodity_margin_cap_pct": 60.0,
+    "rates_margin_cap_pct": 15.0,
+    "rates_floor_reserve_pct": 10.0,
+    "opening_buffer": 0.94
+  },
+  "v6_1_benchmark_2015_2026": {
+    "0t": {
+      "cagr_cal_pct": 36.12,
+      "cagr_252d_pct": 37.68,
+      "mdd_pct": -22.13,
+      "sharpe": 1.445,
+      "calmar": 1.632,
+      "avg_margin_pct": 55.55,
+      "peak_margin_pre_post_close_pct": [
+        64.71,
+        62.61,
+        64.88
+      ],
+      "breach_65_days_pre_post_close": [
+        0,
+        0,
+        0
+      ],
+      "sub_2020_2026": {
+        "cagr_cal_pct": 48.12,
+        "mdd_pct": -22.13,
+        "sharpe": 1.743
+      },
+      "sub_2015_2019": {
+        "cagr_cal_pct": 21.19,
+        "mdd_pct": -21.91,
+        "sharpe": 0.993
+      }
+    },
+    "1t": {
+      "cagr_cal_pct": 33.88,
+      "cagr_252d_pct": 35.33,
+      "mdd_pct": -23.47,
+      "sharpe": 1.373,
+      "calmar": 1.443,
+      "avg_margin_pct": 55.52,
+      "peak_margin_pre_post_close_pct": [
+        64.62,
+        62.51,
+        64.54
+      ],
+      "breach_65_days_pre_post_close": [
+        0,
+        0,
+        0
+      ],
+      "sub_2020_2026": {
+        "cagr_cal_pct": 46.99,
+        "mdd_pct": -23.47,
+        "sharpe": 1.709
+      },
+      "sub_2015_2019": {
+        "cagr_cal_pct": 17.78,
+        "mdd_pct": -22.19,
+        "sharpe": 0.863
+      }
+    },
+    "2t": {
+      "cagr_cal_pct": 31.07,
+      "cagr_252d_pct": 32.39,
+      "mdd_pct": -25.59,
+      "sharpe": 1.28,
+      "calmar": 1.215,
+      "avg_margin_pct": 55.39,
+      "peak_margin_pre_post_close_pct": [
+        64.55,
+        62.47,
+        64.75
+      ],
+      "breach_65_days_pre_post_close": [
+        0,
+        0,
+        0
+      ],
+      "sub_2020_2026": {
+        "cagr_cal_pct": 44.24,
+        "mdd_pct": -22.28,
+        "sharpe": 1.632
+      },
+      "sub_2015_2019": {
+        "cagr_cal_pct": 14.96,
+        "mdd_pct": -25.44,
+        "sharpe": 0.748
+      }
+    },
+    "4t": {
+      "cagr_cal_pct": 20.96,
+      "cagr_252d_pct": 21.82,
+      "mdd_pct": -36.31,
+      "sharpe": 0.955,
+      "calmar": 0.577,
+      "avg_margin_pct": 52.88,
+      "peak_margin_pre_post_close_pct": [
+        64.48,
+        62.42,
+        64.66
+      ],
+      "breach_65_days_pre_post_close": [
+        0,
+        0,
+        0
+      ],
+      "sub_2020_2026": {
+        "cagr_cal_pct": 32.16,
+        "mdd_pct": -23.61,
+        "sharpe": 1.297
+      },
+      "sub_2015_2019": {
+        "cagr_cal_pct": 7.13,
+        "mdd_pct": -34.99,
+        "sharpe": 0.433
+      }
+    }
+  },
+  "causality_truncation_audit": {
+    "2023-06-30": {
+      "equity_max_abs_diff": 1.862645149230957e-09,
+      "pass": true
+    },
+    "2025-06-30": {
+      "equity_max_abs_diff": 0.0,
+      "pass": true
+    }
+  },
+  "night_vs_day_execution_audit": {
+    "open_raw_vol_decomposition": {
+      "night33_mean": {
+        "ov_vol": 0.09200981793847629,
+        "id_vol": 0.22719545573036623,
+        "ov_var_share": 0.14805663671780944,
+        "id_var_share": 0.8519433632821906,
+        "p_ov_gt_2p5": 0.009491998016951192,
+        "p_id_gt_2p5": 0.08585016713965159
+      },
+      "day4_mean": {
+        "ov_vol": 0.12187495781350423,
+        "id_vol": 0.2643293806926262,
+        "ov_var_share": 0.17686760755373487,
+        "id_var_share": 0.8231323924462651,
+        "p_ov_gt_2p5": 0.014572190445594234,
+        "p_id_gt_2p5": 0.11730129789295858
+      }
+    },
+    "rb_night_session_structural_break": {
+      "pre_2015_03_27_ov_var_share": 0.0941518011507119,
+      "post_2015_04_01_ov_var_share": 0.058210761501916716,
+      "pre_n": 294,
+      "post_n": 2790
+    },
+    "static_cap_vs_dynamic_reserve": {
+      "V61_baseline_comm60_res10": {
+        "cagr": 0.31074943040698266,
+        "sharpe": 1.2795977100915572,
+        "max_dd": -0.25586602320146357,
+        "calmar": 1.2145005675970704,
+        "comm_post_mean": 0.46509714333896185,
+        "comm_post_p95": 0.5109002338896306,
+        "comm_post_gt_55_days": 0,
+        "tot_close_mean": 0.5539421878172309,
+        "tot_close_gt_65_days": 0,
+        "rates_pre_gt_65_days": 0
+      },
+      "NightCap_comm55_res10": {
+        "cagr": 0.3022158557942336,
+        "sharpe": 1.2722941222613895,
+        "max_dd": -0.26594094370803967,
+        "calmar": 1.1364021334225918,
+        "comm_post_mean": 0.4557192440921669,
+        "comm_post_p95": 0.5103985565932282,
+        "comm_post_gt_55_days": 0,
+        "tot_close_mean": 0.5487939388596375,
+        "tot_close_gt_65_days": 0,
+        "rates_pre_gt_65_days": 0
+      },
+      "NightCap_comm52_res10": {
+        "cagr": 0.30351029233662596,
+        "sharpe": 1.2969873006760801,
+        "max_dd": -0.26486642246225434,
+        "calmar": 1.1458994670412732,
+        "comm_post_mean": 0.44184012365194125,
+        "comm_post_p95": 0.4882203112716501,
+        "comm_post_gt_55_days": 0,
+        "tot_close_mean": 0.5389029515336272,
+        "tot_close_gt_65_days": 0,
+        "rates_pre_gt_65_days": 0
+      },
+      "NightCap_comm50_res10": {
+        "cagr": 0.2861113728535125,
+        "sharpe": 1.2614096651043996,
+        "max_dd": -0.25509369441101704,
+        "calmar": 1.1215932777723567,
+        "comm_post_mean": 0.4288919205263277,
+        "comm_post_p95": 0.46954848079374945,
+        "comm_post_gt_55_days": 0,
+        "tot_close_mean": 0.5265809285632013,
+        "tot_close_gt_65_days": 0,
+        "rates_pre_gt_65_days": 0
+      }
+    },
+    "overnight_stress_0930": {
+      "k=0.50": {
+        "n_days": 2880,
+        "comm_m_0930_mean": 0.46545787127501387,
+        "comm_m_0930_p95": 0.5135295852919454,
+        "comm_m_0930_max": 0.5468785779809906,
+        "tot_m_0930_p95": 0.613153109871455,
+        "tot_m_0930_max": 0.6467667369499609,
+        "breach_65_days": 0,
+        "breach_65_prob": 0.0,
+        "breach_611_soft_days": 270,
+        "breach_611_soft_prob": 0.09375,
+        "comm_gt_55_days": 0,
+        "comm_gt_55_prob": 0.0,
+        "rates_starved_days": 0,
+        "rates_starved_prob": 0.0,
+        "rates_starved_avg_shortfall": 0.0,
+        "night_eq_drop_p01": -0.028543730724913036,
+        "night_eq_drop_min": -0.10361925552566709
+      },
+      "k=0.70": {
+        "n_days": 2880,
+        "comm_m_0930_mean": 0.4654058980770019,
+        "comm_m_0930_p95": 0.5144279494375635,
+        "comm_m_0930_max": 0.5457819064505359,
+        "tot_m_0930_p95": 0.6140292294738611,
+        "tot_m_0930_max": 0.6481305080338158,
+        "breach_65_days": 0,
+        "breach_65_prob": 0.0,
+        "breach_611_soft_days": 299,
+        "breach_611_soft_prob": 0.10381944444444445,
+        "comm_gt_55_days": 0,
+        "comm_gt_55_prob": 0.0,
+        "rates_starved_days": 0,
+        "rates_starved_prob": 0.0,
+        "rates_starved_avg_shortfall": 0.0,
+        "night_eq_drop_p01": -0.03262934344852672,
+        "night_eq_drop_min": -0.1062746722264617
+      },
+      "k=1.00": {
+        "n_days": 2880,
+        "comm_m_0930_mean": 0.46533727811376535,
+        "comm_m_0930_p95": 0.5158427494159887,
+        "comm_m_0930_max": 0.5441402668490027,
+        "tot_m_0930_p95": 0.6158359207476022,
+        "tot_m_0930_max": 0.652483365848079,
+        "breach_65_days": 2,
+        "breach_65_prob": 0.0006944444444444445,
+        "breach_611_soft_days": 341,
+        "breach_611_soft_prob": 0.11840277777777777,
+        "comm_gt_55_days": 0,
+        "comm_gt_55_prob": 0.0,
+        "rates_starved_days": 0,
+        "rates_starved_prob": 0.0,
+        "rates_starved_avg_shortfall": 0.0,
+        "night_eq_drop_p01": -0.040717833903161936,
+        "night_eq_drop_min": -0.11025779727765361
+      }
+    }
+  },
+  "oos_2010_2014_zero_tuning": {
+    "period": {
+      "start": "2010-01-04",
+      "end": "2014-12-31",
+      "days": 1212,
+      "warmup_start": "2009-01-01",
+      "initial_equity_cny": 1000000,
+      "currency": "CNY"
+    },
+    "all_historical_symbols_frozen_with_fu1112_stale_lock": {
+      "0t": {
+        "status": "terminal_stale_contract",
+        "cagr_cal_pct": 4.61,
+        "cagr_252d_pct": 4.78,
+        "mdd_pct": -26.29,
+        "sharpe": 0.405,
+        "calmar": 0.175,
+        "ann_vol_pct": 13.94,
+        "final_equity_cny": 1251851.75,
+        "avg_margin_pct": 22.21,
+        "peak_margin_pre_post_close_pct": [
+          53.38,
+          52.28,
+          53.48
+        ],
+        "breach_65_days_pre_post_close": [
+          0,
+          0,
+          0
+        ],
+        "annual": {
+          "2010": {
+            "return_pct": 15.84,
+            "mdd_pct": -14.53,
+            "sharpe": 0.747,
+            "avg_margin_pct": 42.77,
+            "avg_commodity_margin_pct": 42.77,
+            "avg_rates_margin_pct": 0.0,
+            "stale_days": 3,
+            "tf_held_days": 0,
+            "net_comm_pnl_cny": 158401.97,
+            "net_rates_pnl_cny": 0.0,
+            "final_equity_cny": 1158401.97
+          },
+          "2011": {
+            "return_pct": 8.48,
+            "mdd_pct": -26.29,
+            "sharpe": 0.532,
+            "avg_margin_pct": 43.57,
+            "avg_commodity_margin_pct": 43.57,
+            "avg_rates_margin_pct": 0.0,
+            "stale_days": 23,
+            "tf_held_days": 0,
+            "net_comm_pnl_cny": 98242.39,
+            "net_rates_pnl_cny": 0.0,
+            "final_equity_cny": 1256644.35
+          },
+          "2012": {
+            "return_pct": -0.38,
+            "mdd_pct": -1.5,
+            "sharpe": -0.306,
+            "avg_margin_pct": 8.87,
+            "avg_commodity_margin_pct": 8.87,
+            "avg_rates_margin_pct": 0.0,
+            "stale_days": 243,
+            "tf_held_days": 0,
+            "net_comm_pnl_cny": -4792.6,
+            "net_rates_pnl_cny": 0.0,
+            "final_equity_cny": 1251851.75
+          },
+          "2013": {
+            "return_pct": 0.0,
+            "mdd_pct": 0.0,
+            "sharpe": 0.0,
+            "avg_margin_pct": 7.82,
+            "avg_commodity_margin_pct": 7.82,
+            "avg_rates_margin_pct": 0.0,
+            "stale_days": 238,
+            "tf_held_days": 0,
+            "net_comm_pnl_cny": 0.0,
+            "net_rates_pnl_cny": 0.0,
+            "final_equity_cny": 1251851.75
+          },
+          "2014": {
+            "return_pct": 0.0,
+            "mdd_pct": 0.0,
+            "sharpe": 0.0,
+            "avg_margin_pct": 7.82,
+            "avg_commodity_margin_pct": 7.82,
+            "avg_rates_margin_pct": 0.0,
+            "stale_days": 245,
+            "tf_held_days": 0,
+            "net_comm_pnl_cny": 0.0,
+            "net_rates_pnl_cny": 0.0,
+            "final_equity_cny": 1251851.75
+          }
+        }
+      },
+      "1t": {
+        "status": "terminal_stale_contract",
+        "cagr_cal_pct": 3.39,
+        "cagr_252d_pct": 3.52,
+        "mdd_pct": -26.78,
+        "sharpe": 0.319,
+        "calmar": 0.127,
+        "ann_vol_pct": 13.84,
+        "final_equity_cny": 1181031.78,
+        "avg_margin_pct": 22.49,
+        "peak_margin_pre_post_close_pct": [
+          53.23,
+          52.42,
+          53.33
+        ],
+        "breach_65_days_pre_post_close": [
+          0,
+          0,
+          0
+        ],
+        "annual": {
+          "2010": {
+            "return_pct": 15.14,
+            "mdd_pct": -14.57,
+            "sharpe": 0.718,
+            "avg_margin_pct": 42.78,
+            "avg_commodity_margin_pct": 42.78,
+            "avg_rates_margin_pct": 0.0,
+            "stale_days": 3,
+            "tf_held_days": 0,
+            "net_comm_pnl_cny": 151382.11,
+            "net_rates_pnl_cny": 0.0,
+            "final_equity_cny": 1151382.11
+          },
+          "2011": {
+            "return_pct": 2.88,
+            "mdd_pct": -26.78,
+            "sharpe": 0.25,
+            "avg_margin_pct": 43.25,
+            "avg_commodity_margin_pct": 43.25,
+            "avg_rates_margin_pct": 0.0,
+            "stale_days": 23,
+            "tf_held_days": 0,
+            "net_comm_pnl_cny": 33159.27,
+            "net_rates_pnl_cny": 0.0,
+            "final_equity_cny": 1184541.38
+          },
+          "2012": {
+            "return_pct": -0.3,
+            "mdd_pct": -1.81,
+            "sharpe": -0.176,
+            "avg_margin_pct": 9.65,
+            "avg_commodity_margin_pct": 9.65,
+            "avg_rates_margin_pct": 0.0,
+            "stale_days": 243,
+            "tf_held_days": 0,
+            "net_comm_pnl_cny": -3509.6,
+            "net_rates_pnl_cny": 0.0,
+            "final_equity_cny": 1181031.78
+          },
+          "2013": {
+            "return_pct": 0.0,
+            "mdd_pct": 0.0,
+            "sharpe": 0.0,
+            "avg_margin_pct": 8.29,
+            "avg_commodity_margin_pct": 8.29,
+            "avg_rates_margin_pct": 0.0,
+            "stale_days": 238,
+            "tf_held_days": 0,
+            "net_comm_pnl_cny": 0.0,
+            "net_rates_pnl_cny": 0.0,
+            "final_equity_cny": 1181031.78
+          },
+          "2014": {
+            "return_pct": 0.0,
+            "mdd_pct": 0.0,
+            "sharpe": 0.0,
+            "avg_margin_pct": 8.29,
+            "avg_commodity_margin_pct": 8.29,
+            "avg_rates_margin_pct": 0.0,
+            "stale_days": 245,
+            "tf_held_days": 0,
+            "net_comm_pnl_cny": 0.0,
+            "net_rates_pnl_cny": 0.0,
+            "final_equity_cny": 1181031.78
+          }
+        }
+      },
+      "2t": {
+        "status": "terminal_stale_contract",
+        "cagr_cal_pct": 4.21,
+        "cagr_252d_pct": 4.37,
+        "mdd_pct": -25.65,
+        "sharpe": 0.376,
+        "calmar": 0.164,
+        "ann_vol_pct": 13.97,
+        "final_equity_cny": 1228404.54,
+        "avg_margin_pct": 22.44,
+        "peak_margin_pre_post_close_pct": [
+          53.33,
+          52.56,
+          53.43
+        ],
+        "breach_65_days_pre_post_close": [
+          0,
+          0,
+          0
+        ],
+        "annual": {
+          "2010": {
+            "return_pct": 11.85,
+            "mdd_pct": -14.2,
+            "sharpe": 0.598,
+            "avg_margin_pct": 42.99,
+            "avg_commodity_margin_pct": 42.99,
+            "avg_rates_margin_pct": 0.0,
+            "stale_days": 3,
+            "tf_held_days": 0,
+            "net_comm_pnl_cny": 118483.21,
+            "net_rates_pnl_cny": 0.0,
+            "final_equity_cny": 1118483.21
+          },
+          "2011": {
+            "return_pct": 10.15,
+            "mdd_pct": -25.65,
+            "sharpe": 0.612,
+            "avg_margin_pct": 43.8,
+            "avg_commodity_margin_pct": 43.8,
+            "avg_rates_margin_pct": 0.0,
+            "stale_days": 23,
+            "tf_held_days": 0,
+            "net_comm_pnl_cny": 113545.93,
+            "net_rates_pnl_cny": 0.0,
+            "final_equity_cny": 1232029.14
+          },
+          "2012": {
+            "return_pct": -0.29,
+            "mdd_pct": -1.75,
+            "sharpe": -0.183,
+            "avg_margin_pct": 9.27,
+            "avg_commodity_margin_pct": 9.27,
+            "avg_rates_margin_pct": 0.0,
+            "stale_days": 243,
+            "tf_held_days": 0,
+            "net_comm_pnl_cny": -3624.6,
+            "net_rates_pnl_cny": 0.0,
+            "final_equity_cny": 1228404.54
+          },
+          "2013": {
+            "return_pct": 0.0,
+            "mdd_pct": 0.0,
+            "sharpe": 0.0,
+            "avg_margin_pct": 7.97,
+            "avg_commodity_margin_pct": 7.97,
+            "avg_rates_margin_pct": 0.0,
+            "stale_days": 238,
+            "tf_held_days": 0,
+            "net_comm_pnl_cny": 0.0,
+            "net_rates_pnl_cny": 0.0,
+            "final_equity_cny": 1228404.54
+          },
+          "2014": {
+            "return_pct": 0.0,
+            "mdd_pct": 0.0,
+            "sharpe": 0.0,
+            "avg_margin_pct": 7.97,
+            "avg_commodity_margin_pct": 7.97,
+            "avg_rates_margin_pct": 0.0,
+            "stale_days": 245,
+            "tf_held_days": 0,
+            "net_comm_pnl_cny": 0.0,
+            "net_rates_pnl_cny": 0.0,
+            "final_equity_cny": 1228404.54
+          }
+        }
+      },
+      "4t": {
+        "status": "terminal_stale_contract",
+        "cagr_cal_pct": 1.31,
+        "cagr_252d_pct": 1.36,
+        "mdd_pct": -27.61,
+        "sharpe": 0.167,
+        "calmar": 0.048,
+        "ann_vol_pct": 13.65,
+        "final_equity_cny": 1067251.93,
+        "avg_margin_pct": 22.52,
+        "peak_margin_pre_post_close_pct": [
+          53.71,
+          52.93,
+          53.8
+        ],
+        "breach_65_days_pre_post_close": [
+          0,
+          0,
+          0
+        ],
+        "annual": {
+          "2010": {
+            "return_pct": 8.43,
+            "mdd_pct": -15.52,
+            "sharpe": 0.466,
+            "avg_margin_pct": 42.83,
+            "avg_commodity_margin_pct": 42.83,
+            "avg_rates_margin_pct": 0.0,
+            "stale_days": 3,
+            "tf_held_days": 0,
+            "net_comm_pnl_cny": 84263.56,
+            "net_rates_pnl_cny": 0.0,
+            "final_equity_cny": 1084263.55
+          },
+          "2011": {
+            "return_pct": -1.36,
+            "mdd_pct": -27.61,
+            "sharpe": 0.012,
+            "avg_margin_pct": 42.89,
+            "avg_commodity_margin_pct": 42.89,
+            "avg_rates_margin_pct": 0.0,
+            "stale_days": 23,
+            "tf_held_days": 0,
+            "net_comm_pnl_cny": -14757.02,
+            "net_rates_pnl_cny": 0.0,
+            "final_equity_cny": 1069506.53
+          },
+          "2012": {
+            "return_pct": -0.21,
+            "mdd_pct": -1.87,
+            "sharpe": -0.111,
+            "avg_margin_pct": 9.88,
+            "avg_commodity_margin_pct": 9.88,
+            "avg_rates_margin_pct": 0.0,
+            "stale_days": 243,
+            "tf_held_days": 0,
+            "net_comm_pnl_cny": -2254.6,
+            "net_rates_pnl_cny": 0.0,
+            "final_equity_cny": 1067251.93
+          },
+          "2013": {
+            "return_pct": 0.0,
+            "mdd_pct": 0.0,
+            "sharpe": 0.0,
+            "avg_margin_pct": 8.41,
+            "avg_commodity_margin_pct": 8.41,
+            "avg_rates_margin_pct": 0.0,
+            "stale_days": 238,
+            "tf_held_days": 0,
+            "net_comm_pnl_cny": 0.0,
+            "net_rates_pnl_cny": 0.0,
+            "final_equity_cny": 1067251.93
+          },
+          "2014": {
+            "return_pct": 0.0,
+            "mdd_pct": 0.0,
+            "sharpe": 0.0,
+            "avg_margin_pct": 8.41,
+            "avg_commodity_margin_pct": 8.41,
+            "avg_rates_margin_pct": 0.0,
+            "stale_days": 245,
+            "tf_held_days": 0,
+            "net_comm_pnl_cny": 0.0,
+            "net_rates_pnl_cny": 0.0,
+            "final_equity_cny": 1067251.93
+          }
+        }
+      }
+    },
+    "without_legacy_fu_sensitivity": {
+      "0t": {
+        "status": "completed_without_terminal_stale_contract",
+        "cagr_cal_pct": 21.44,
+        "cagr_252d_pct": 22.32,
+        "mdd_pct": -21.26,
+        "sharpe": 1.127,
+        "calmar": 1.009,
+        "ann_vol_pct": 19.58,
+        "final_equity_cny": 2635294.27,
+        "avg_margin_pct": 47.17,
+        "peak_margin_pre_post_close_pct": [
+          62.41,
+          62.34,
+          61.94
+        ],
+        "breach_65_days_pre_post_close": [
+          0,
+          0,
+          0
+        ],
+        "annual": {
+          "2010": {
+            "return_pct": 26.54,
+            "mdd_pct": -16.04,
+            "sharpe": 1.106,
+            "avg_margin_pct": 41.45,
+            "avg_commodity_margin_pct": 41.45,
+            "avg_rates_margin_pct": 0.0,
+            "stale_days": 3,
+            "tf_held_days": 0,
+            "net_comm_pnl_cny": 265360.95,
+            "net_rates_pnl_cny": 0.0,
+            "final_equity_cny": 1265360.95
+          },
+          "2011": {
+            "return_pct": 2.43,
+            "mdd_pct": -21.26,
+            "sharpe": 0.226,
+            "avg_margin_pct": 45.34,
+            "avg_commodity_margin_pct": 45.34,
+            "avg_rates_margin_pct": 0.0,
+            "stale_days": 0,
+            "tf_held_days": 0,
+            "net_comm_pnl_cny": 30787.52,
+            "net_rates_pnl_cny": 0.0,
+            "final_equity_cny": 1296148.47
+          },
+          "2012": {
+            "return_pct": 32.97,
+            "mdd_pct": -11.72,
+            "sharpe": 1.682,
+            "avg_margin_pct": 48.06,
+            "avg_commodity_margin_pct": 48.06,
+            "avg_rates_margin_pct": 0.0,
+            "stale_days": 0,
+            "tf_held_days": 0,
+            "net_comm_pnl_cny": 427368.02,
+            "net_rates_pnl_cny": 0.0,
+            "final_equity_cny": 1723516.49
+          },
+          "2013": {
+            "return_pct": 34.79,
+            "mdd_pct": -11.05,
+            "sharpe": 1.966,
+            "avg_margin_pct": 47.81,
+            "avg_commodity_margin_pct": 47.81,
+            "avg_rates_margin_pct": 0.0,
+            "stale_days": 0,
+            "tf_held_days": 0,
+            "net_comm_pnl_cny": 599633.9,
+            "net_rates_pnl_cny": 0.0,
+            "final_equity_cny": 2323150.39
+          },
+          "2014": {
+            "return_pct": 13.44,
+            "mdd_pct": -11.54,
+            "sharpe": 0.81,
+            "avg_margin_pct": 53.13,
+            "avg_commodity_margin_pct": 47.88,
+            "avg_rates_margin_pct": 5.24,
+            "stale_days": 0,
+            "tf_held_days": 159,
+            "net_comm_pnl_cny": 458307.88,
+            "net_rates_pnl_cny": -146164.0,
+            "final_equity_cny": 2635294.27
+          }
+        }
+      },
+      "1t": {
+        "status": "completed_without_terminal_stale_contract",
+        "cagr_cal_pct": 19.97,
+        "cagr_252d_pct": 20.78,
+        "mdd_pct": -20.93,
+        "sharpe": 1.066,
+        "calmar": 0.954,
+        "ann_vol_pct": 19.51,
+        "final_equity_cny": 2479916.66,
+        "avg_margin_pct": 46.99,
+        "peak_margin_pre_post_close_pct": [
+          62.89,
+          62.41,
+          62.53
+        ],
+        "breach_65_days_pre_post_close": [
+          0,
+          0,
+          0
+        ],
+        "annual": {
+          "2010": {
+            "return_pct": 25.91,
+            "mdd_pct": -16.61,
+            "sharpe": 1.087,
+            "avg_margin_pct": 41.53,
+            "avg_commodity_margin_pct": 41.53,
+            "avg_rates_margin_pct": 0.0,
+            "stale_days": 3,
+            "tf_held_days": 0,
+            "net_comm_pnl_cny": 259094.74,
+            "net_rates_pnl_cny": 0.0,
+            "final_equity_cny": 1259094.74
+          },
+          "2011": {
+            "return_pct": 1.87,
+            "mdd_pct": -20.93,
+            "sharpe": 0.196,
+            "avg_margin_pct": 44.91,
+            "avg_commodity_margin_pct": 44.91,
+            "avg_rates_margin_pct": 0.0,
+            "stale_days": 0,
+            "tf_held_days": 0,
+            "net_comm_pnl_cny": 23587.12,
+            "net_rates_pnl_cny": 0.0,
+            "final_equity_cny": 1282681.86
+          },
+          "2012": {
+            "return_pct": 30.97,
+            "mdd_pct": -12.31,
+            "sharpe": 1.581,
+            "avg_margin_pct": 48.17,
+            "avg_commodity_margin_pct": 48.17,
+            "avg_rates_margin_pct": 0.0,
+            "stale_days": 0,
+            "tf_held_days": 0,
+            "net_comm_pnl_cny": 397210.47,
+            "net_rates_pnl_cny": 0.0,
+            "final_equity_cny": 1679892.33
+          },
+          "2013": {
+            "return_pct": 30.6,
+            "mdd_pct": -10.8,
+            "sharpe": 1.778,
+            "avg_margin_pct": 47.46,
+            "avg_commodity_margin_pct": 47.46,
+            "avg_rates_margin_pct": 0.0,
+            "stale_days": 0,
+            "tf_held_days": 0,
+            "net_comm_pnl_cny": 513994.72,
+            "net_rates_pnl_cny": 0.0,
+            "final_equity_cny": 2193887.05
+          },
+          "2014": {
+            "return_pct": 13.04,
+            "mdd_pct": -11.52,
+            "sharpe": 0.798,
+            "avg_margin_pct": 52.81,
+            "avg_commodity_margin_pct": 47.63,
+            "avg_rates_margin_pct": 5.18,
+            "stale_days": 0,
+            "tf_held_days": 159,
+            "net_comm_pnl_cny": 413745.61,
+            "net_rates_pnl_cny": -127716.0,
+            "final_equity_cny": 2479916.66
+          }
+        }
+      },
+      "2t": {
+        "status": "completed_without_terminal_stale_contract",
+        "cagr_cal_pct": 18.78,
+        "cagr_252d_pct": 19.54,
+        "mdd_pct": -20.6,
+        "sharpe": 1.012,
+        "calmar": 0.912,
+        "ann_vol_pct": 19.52,
+        "final_equity_cny": 2359205.23,
+        "avg_margin_pct": 47.06,
+        "peak_margin_pre_post_close_pct": [
+          63.56,
+          63.49,
+          63.08
+        ],
+        "breach_65_days_pre_post_close": [
+          0,
+          0,
+          0
+        ],
+        "annual": {
+          "2010": {
+            "return_pct": 24.21,
+            "mdd_pct": -17.29,
+            "sharpe": 1.029,
+            "avg_margin_pct": 41.45,
+            "avg_commodity_margin_pct": 41.45,
+            "avg_rates_margin_pct": 0.0,
+            "stale_days": 3,
+            "tf_held_days": 0,
+            "net_comm_pnl_cny": 242052.31,
+            "net_rates_pnl_cny": 0.0,
+            "final_equity_cny": 1242052.31
+          },
+          "2011": {
+            "return_pct": 4.87,
+            "mdd_pct": -20.6,
+            "sharpe": 0.356,
+            "avg_margin_pct": 45.44,
+            "avg_commodity_margin_pct": 45.44,
+            "avg_rates_margin_pct": 0.0,
+            "stale_days": 0,
+            "tf_held_days": 0,
+            "net_comm_pnl_cny": 60447.27,
+            "net_rates_pnl_cny": 0.0,
+            "final_equity_cny": 1302499.58
+          },
+          "2012": {
+            "return_pct": 27.12,
+            "mdd_pct": -12.35,
+            "sharpe": 1.428,
+            "avg_margin_pct": 48.05,
+            "avg_commodity_margin_pct": 48.05,
+            "avg_rates_margin_pct": 0.0,
+            "stale_days": 0,
+            "tf_held_days": 0,
+            "net_comm_pnl_cny": 353231.44,
+            "net_rates_pnl_cny": 0.0,
+            "final_equity_cny": 1655731.02
+          },
+          "2013": {
+            "return_pct": 29.33,
+            "mdd_pct": -11.39,
+            "sharpe": 1.713,
+            "avg_margin_pct": 47.4,
+            "avg_commodity_margin_pct": 47.4,
+            "avg_rates_margin_pct": 0.0,
+            "stale_days": 0,
+            "tf_held_days": 0,
+            "net_comm_pnl_cny": 485686.1,
+            "net_rates_pnl_cny": 0.0,
+            "final_equity_cny": 2141417.12
+          },
+          "2014": {
+            "return_pct": 10.17,
+            "mdd_pct": -11.27,
+            "sharpe": 0.649,
+            "avg_margin_pct": 52.91,
+            "avg_commodity_margin_pct": 47.92,
+            "avg_rates_margin_pct": 4.99,
+            "stale_days": 0,
+            "tf_held_days": 159,
+            "net_comm_pnl_cny": 357918.11,
+            "net_rates_pnl_cny": -140130.0,
+            "final_equity_cny": 2359205.23
+          }
+        }
+      },
+      "4t": {
+        "status": "completed_without_terminal_stale_contract",
+        "cagr_cal_pct": 16.09,
+        "cagr_252d_pct": 16.73,
+        "mdd_pct": -21.91,
+        "sharpe": 0.889,
+        "calmar": 0.734,
+        "ann_vol_pct": 19.54,
+        "final_equity_cny": 2104510.92,
+        "avg_margin_pct": 47.07,
+        "peak_margin_pre_post_close_pct": [
+          62.88,
+          62.81,
+          62.43
+        ],
+        "breach_65_days_pre_post_close": [
+          0,
+          0,
+          0
+        ],
+        "annual": {
+          "2010": {
+            "return_pct": 22.55,
+            "mdd_pct": -18.62,
+            "sharpe": 0.962,
+            "avg_margin_pct": 41.53,
+            "avg_commodity_margin_pct": 41.53,
+            "avg_rates_margin_pct": 0.0,
+            "stale_days": 3,
+            "tf_held_days": 0,
+            "net_comm_pnl_cny": 225501.42,
+            "net_rates_pnl_cny": 0.0,
+            "final_equity_cny": 1225501.42
+          },
+          "2011": {
+            "return_pct": 2.36,
+            "mdd_pct": -21.91,
+            "sharpe": 0.221,
+            "avg_margin_pct": 44.91,
+            "avg_commodity_margin_pct": 44.91,
+            "avg_rates_margin_pct": 0.0,
+            "stale_days": 0,
+            "tf_held_days": 0,
+            "net_comm_pnl_cny": 28880.55,
+            "net_rates_pnl_cny": 0.0,
+            "final_equity_cny": 1254381.98
+          },
+          "2012": {
+            "return_pct": 27.37,
+            "mdd_pct": -11.99,
+            "sharpe": 1.47,
+            "avg_margin_pct": 48.32,
+            "avg_commodity_margin_pct": 48.32,
+            "avg_rates_margin_pct": 0.0,
+            "stale_days": 0,
+            "tf_held_days": 0,
+            "net_comm_pnl_cny": 343386.59,
+            "net_rates_pnl_cny": 0.0,
+            "final_equity_cny": 1597768.57
+          },
+          "2013": {
+            "return_pct": 25.58,
+            "mdd_pct": -10.5,
+            "sharpe": 1.551,
+            "avg_margin_pct": 47.63,
+            "avg_commodity_margin_pct": 47.63,
+            "avg_rates_margin_pct": 0.0,
+            "stale_days": 0,
+            "tf_held_days": 0,
+            "net_comm_pnl_cny": 408739.02,
+            "net_rates_pnl_cny": 0.0,
+            "final_equity_cny": 2006507.59
+          },
+          "2014": {
+            "return_pct": 4.88,
+            "mdd_pct": -12.19,
+            "sharpe": 0.365,
+            "avg_margin_pct": 52.91,
+            "avg_commodity_margin_pct": 47.78,
+            "avg_rates_margin_pct": 5.12,
+            "stale_days": 0,
+            "tf_held_days": 159,
+            "net_comm_pnl_cny": 275169.34,
+            "net_rates_pnl_cny": -177166.0,
+            "final_equity_cny": 2104510.92
+          }
+        }
+      }
+    },
+    "notes": [
+      "2010-2014 active commodity universe grew from 15 (2010) to 27 (2014); TF treasury futures active only from 2014-03 (159 held days, -140.1k CNY at 2t).",
+      "In all_historical_symbols_frozen, discontinued legacy 180CST FU1112 expired on 2011-11-30 with 0 volume and 12 residual lots, triggering engine-level global stale.any() add-lock for 749 trading days.",
+      "Both 2t paths passed strict time-truncation prefix parity checks with zero deviation across equity, margin, fills, and positions."
+    ]
+  }
+}
